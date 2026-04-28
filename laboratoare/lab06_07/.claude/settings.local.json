@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make coverage:*)",
+      "Bash(make clean:*)",
+      "Bash(make:*)",
+      "Bash(g++ -o test tests/teste.cpp domain/produs.cpp repo/repo.cpp service/service.cpp service/utils.cpp -Wall -Wextra -Werror)",
+      "Bash(./test)",
+      "WebFetch(domain:typst.app)",
+      "WebFetch(domain:pintorajs.vercel.app)"
+    ]
+  }
+}

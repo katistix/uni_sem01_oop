@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew list:*)",
+      "Bash(brew install:*)",
+      "Bash(wait)",
+      "Bash(plantuml -tpng diagram.puml)",
+      "Bash(plantuml -tpng /Users/paultal/data/school/uni_sem02_oop/laboratoare/lab07/diagram.puml -o /Users/paultal/data/school/uni_sem02_oop/laboratoare/lab07/)"
+    ]
+  }
+}

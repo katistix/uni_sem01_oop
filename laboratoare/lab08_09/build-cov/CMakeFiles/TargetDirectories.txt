@@ -1,0 +1,4 @@
+/Users/paultal/data/school/uni_sem02_oop/laboratoare/lab08_09/build-cov/CMakeFiles/lab08.dir
+/Users/paultal/data/school/uni_sem02_oop/laboratoare/lab08_09/build-cov/CMakeFiles/tests.dir
+/Users/paultal/data/school/uni_sem02_oop/laboratoare/lab08_09/build-cov/CMakeFiles/edit_cache.dir
+/Users/paultal/data/school/uni_sem02_oop/laboratoare/lab08_09/build-cov/CMakeFiles/rebuild_cache.dir

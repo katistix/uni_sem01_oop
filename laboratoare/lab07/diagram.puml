@@ -1,0 +1,170 @@
+@startuml ProductManagementSystem
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam classFontStyle bold
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #495057
+skinparam classHeaderBackgroundColor #343A40
+skinparam classHeaderFontColor #FFFFFF
+skinparam arrowColor #495057
+skinparam arrowThickness 1.5
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageBorderColor #6C757D
+skinparam packageBackgroundColor #F1F3F5
+skinparam noteBackgroundColor #FFF3CD
+skinparam noteBorderColor #FFC107
+
+title <b>Product Management System</b>\nUML Class Diagram
+
+' ─── DOMAIN ───────────────────────────────────────────────
+package "domain" {
+    class Produs {
+        - id : int
+        - nume : char*
+        - tip : char*
+        - pret : double
+        - producator : char*
+        --
+        + Produs()
+        + Produs(id: int, nume: char*, tip: char*,\n        pret: double, producator: char*)
+        + Produs(other: Produs&)
+        + operator=(other: Produs&) : Produs&
+        + ~Produs()
+        ..
+        + getId() : int
+        + getNume() : char*
+        + getTip() : char*
+        + getPret() : double
+        + getProducator() : char*
+        + operator<<(os: ostream&, p: Produs&) : ostream&
+    }
+}
+
+' ─── UTILS ────────────────────────────────────────────────
+package "utils" {
+    class "CustomVector<T>" as CustomVector {
+        - data : T*
+        - size : int
+        - capacity : int
+        - {static} SCALE_FACTOR = 2
+        --
+        - resize() : void
+        ..
+        + CustomVector()
+        + CustomVector(other: CustomVector<T>&)
+        + operator=(other: CustomVector<T>&) : CustomVector<T>&
+        + ~CustomVector()
+        ..
+        + add(element: T) : void
+        + remove_index(index: int) : void
+        + get_size() : int
+        + get_by_index(index: int) : T&
+    }
+
+    class ProdusComparators <<utility>> {
+        + {static} cmpByPret(a: Produs&, b: Produs&) : bool
+        + {static} cmpById(a: Produs&, b: Produs&) : bool
+        + {static} cmpByName(a: Produs&, b: Produs&) : bool
+    }
+}
+
+' ─── EXCEPTIONS ───────────────────────────────────────────
+package "exceptions" {
+    class RepositoryException {
+        + message : string
+        --
+        + RepositoryException(msg: string)
+    }
+}
+
+' ─── VALIDATORS ───────────────────────────────────────────
+package "validators" {
+    class ProdusValidator <<static utility>> {
+        + {static} validate(p: Produs&) : void
+    }
+
+    class ValidationException {
+        - errorMessage : string
+        --
+        + ValidationException(errorMsg: string)
+        + ValidationException(errorMsgs: vector<string>)
+        ..
+        + getMessage() : string&
+    }
+
+    ProdusValidator ..> ValidationException : throws
+}
+
+' ─── REPOSITORY ───────────────────────────────────────────
+package "repo" {
+    class RepoProduse {
+        - produse : CustomVector<Produs>
+        --
+        + RepoProduse()
+        ..
+        + add(p: Produs&) : void
+        + sterge(id: int) : void
+        + update(p: Produs&) : void
+        + getAll() : CustomVector<Produs>&
+    }
+
+    RepoProduse ..> RepositoryException : throws
+}
+
+' ─── SERVICE ──────────────────────────────────────────────
+package "service" {
+    class ServiceProduse {
+        - repo : RepoProduse&
+        - validator : ProdusValidator&
+        --
+        + ServiceProduse(repo: RepoProduse&, validator: ProdusValidator&)
+        ..
+        + add(id: int, nume: char*, tip: char*,\n      pret: double, producator: char*) : void
+        + sterge(id: int) : void
+        + update(id: int, name: char*, tip: char*,\n        pret: double, producator: char*) : void
+        + getAllProduse() : CustomVector<Produs>&
+        + getSorted(cmp: function<bool(Produs&, Produs&)>) : CustomVector<Produs>
+        + getFiltered(predicate: function<bool(Produs&)>) : CustomVector<Produs>
+    }
+}
+
+' ─── UI ───────────────────────────────────────────────────
+package "ui" {
+    class UI {
+        - srv : ServiceProduse&
+        --
+        + UI(srv: ServiceProduse&)
+        + run() : void
+        ..
+        - {static} printMenu() : void
+        - cmd_adauga() : void
+        - cmd_show_all() : void
+        - cmd_sterge() : void
+        - cmd_update() : void
+        - cmd_sort() : void
+        - cmd_filter() : void
+        - cmd_load_dummy() : void
+    }
+}
+
+' ─── RELATIONSHIPS ────────────────────────────────────────
+
+' Composition / Aggregation
+RepoProduse *-- "1" CustomVector : produse\n(composition)
+
+' Dependencies (uses)
+RepoProduse ..> Produs : stores
+ServiceProduse ..> Produs : creates/uses
+ProdusComparators ..> Produs : compares
+
+' Associations (references held)
+ServiceProduse o-- "1" RepoProduse      : repo (ref)
+ServiceProduse o-- "1" ProdusValidator  : validator (ref)
+UI o-- "1" ServiceProduse              : srv (ref)
+
+' Validator uses
+ServiceProduse ..> ProdusComparators : uses for sorting
+
+@enduml
