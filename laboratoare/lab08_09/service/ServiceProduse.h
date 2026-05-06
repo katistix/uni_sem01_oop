@@ -12,7 +12,7 @@
 #include <functional>
 
 #include "../repo/CosCumparaturi.h"
-#include "../repo/RepoProduse.h"
+#include "../repo/RepoAbstract.h"
 #include "../validators/ProdusValidator.h"
 #include "Undo.h"
 
@@ -20,19 +20,19 @@
 class ServiceProduse
 {
 private:
-    RepoProduse &repo;
+    RepoAbstract &repo;
     CosCumparaturi &cos;
     ProdusValidator &validator;
-    std::vector<std::unique_ptr<ActiuneUndo>> undoActions;
+    mutable std::vector<std::unique_ptr<ActiuneUndo>> undoActions;
 
 public:
-    ServiceProduse(RepoProduse &_repo, CosCumparaturi &_cos_cumparaturi, ProdusValidator &_val)
+    ServiceProduse(RepoAbstract &_repo, CosCumparaturi &_cos_cumparaturi, ProdusValidator &_val)
         : repo{_repo}, cos{_cos_cumparaturi}, validator{_val} {}
 
-    void add(int id, const char *nume, const char *tip, double pret, const char *producator);
-    void sterge(int id);
-    void update(int id, const char* name, const char* tip, double pret, const char* producator);
-    void undo();
+    void add(int id, const char *nume, const char *tip, double pret, const char *producator) const;
+    void sterge(int id) const;
+    void update(int id, const char* name, const char* tip, double pret, const char* producator) const;
+    void undo() const;
     [[nodiscard]] const std::vector<Produs>& getAllProduse() const;
 
     std::vector<Produs> getSorted(const std::function<bool(const Produs&, const Produs&)>& cmp) const;

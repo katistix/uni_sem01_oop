@@ -5,10 +5,10 @@
 #ifndef LAB07_REPOPRODUSE_H
 #define LAB07_REPOPRODUSE_H
 #include <vector>
-#include "../domain/Produs.h"
+#include "RepoAbstract.h"
 
 
-class RepoProduse
+class RepoProduse : public RepoAbstract
 {
 protected:
     std::vector<Produs> produse;
@@ -16,10 +16,10 @@ public:
     RepoProduse() = default;
     virtual ~RepoProduse() = default;
 
-    virtual void add(const Produs &p);
-    virtual void sterge(int id);
-    virtual void update(const Produs &p);
-    [[nodiscard]] const std::vector<Produs>& getAll() const;
+    void add(const Produs &p) override;
+    void sterge(int id) override;
+    void update(const Produs &p) override;
+    [[nodiscard]] const std::vector<Produs>& getAll() const override;
 };
 
 

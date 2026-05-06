@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <cstring>
 
-void ServiceProduse::add(const int id, const char* nume, const char* tip, const double pret, const char* producator)
+void ServiceProduse::add(const int id, const char* nume, const char* tip, const double pret, const char* producator) const
 {
     const Produs p(id, nume, tip, pret, producator);
 
@@ -19,7 +19,7 @@ void ServiceProduse::add(const int id, const char* nume, const char* tip, const 
     undoActions.push_back(std::make_unique<UndoAdauga>(id, repo));
 }
 
-void ServiceProduse::sterge(const int id)
+void ServiceProduse::sterge(const int id) const
 {
     const auto& all = this->repo.getAll();
     auto it = std::find_if(all.begin(), all.end(), [id](const Produs& p) {
@@ -34,8 +34,11 @@ void ServiceProduse::sterge(const int id)
     this->repo.sterge(id);
 }
 
-void ServiceProduse::update(const int id, const char* name, const char* tip, const double pret, const char* producator)
+void ServiceProduse::update(const int id, const char* name, const char* tip, const double pret, const char* producator) const
 {
+    const Produs p(id, name, tip, pret, producator);
+    ProdusValidator::validate(p);
+
     const auto& all = this->repo.getAll();
     auto it = std::find_if(all.begin(), all.end(), [id](const Produs& p) {
         return p.getId() == id;
@@ -47,12 +50,10 @@ void ServiceProduse::update(const int id, const char* name, const char* tip, con
 
     undoActions.push_back(std::make_unique<UndoModifica>(*it, repo));
 
-    const Produs p(id, name, tip, pret, producator);
-    ProdusValidator::validate(p);
     this->repo.update(p);
 }
 
-void ServiceProduse::undo() {
+void ServiceProduse::undo() const {
     if (undoActions.empty()) {
         throw RepositoryException("Nu mai exista operatii pentru undo!");
     }

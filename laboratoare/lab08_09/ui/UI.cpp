@@ -80,7 +80,7 @@ void UI::cmd_adauga() const
     }
     catch (const RepositoryException& e)
     {
-        cout << "Eroare: " << e.message << "\n";
+        cout << "Eroare: " << e.what() << "\n";
     }
     catch (const ValidationException& e)
     {
@@ -109,7 +109,7 @@ void UI::cmd_sterge() const
     }
     catch (const RepositoryException& e)
     {
-       cout << "Eroare: " << e.message << "\n";
+       cout << "Eroare: " << e.what() << "\n";
     }
 }
 
@@ -157,7 +157,7 @@ void UI::cmd_update() const
     }
     catch (const RepositoryException& e)
     {
-        cout << "Eroare: " << e.message << "\n";
+        cout << "Eroare: " << e.what() << "\n";
     }
     catch (const ValidationException& e)
     {
@@ -171,7 +171,7 @@ void UI::cmd_undo() const {
         this->srv.undo();
         cout << "Undo realizat cu succes!\n";
     } catch (const RepositoryException& e) {
-        cout << "Eroare: " << e.message << "\n";
+        cout << "Eroare: " << e.what() << "\n";
     }
 }
 
@@ -218,8 +218,14 @@ void UI::cmd_load_dummy() const
         this->srv.add(4, "Telefon", "Electronice", 2999.99, "Samsung");
         this->srv.add(5, "Pantofi", "Imbracaminte", 199.99, "Nike");
         cout << "Date dummy incarcate cu succes!\n";
-    } catch (...) {
-        cout << "Unele date dummy existau deja sau au aparut erori.\n";
+    }
+    catch (const RepositoryException& e)
+    {
+        cout << "Eroare: " << e.what() << "\n";
+    }
+    catch (const ValidationException& e)
+    {
+        cout << "Eroare validare: " << e.getMessage() << "\n";
     }
 }
 
@@ -303,7 +309,7 @@ void UI::cmd_cos_add() const
     }
     catch (const RepositoryException& e)
     {
-        cout << "Eroare: " << e.message << "\n";
+        cout << "Eroare: " << e.what() << "\n";
     }
 }
 
@@ -334,7 +340,7 @@ void UI::cmd_cos_generate() const
     }
     catch (const RepositoryException& e)
     {
-        cout << "Eroare: " << e.message << "\n";
+        cout << "Eroare: " << e.what() << "\n";
     }
 }
 
@@ -366,7 +372,7 @@ void UI::cmd_cos_export() const {
         this->srv.cos_export_csv(filename);
         cout << "Export realizat cu succes in " << filename << "\n";
     } catch (const RepositoryException& e) {
-        cout << "Eroare: " << e.message << "\n";
+        cout << "Eroare: " << e.what() << "\n";
     }
 }
 
@@ -386,57 +392,64 @@ void UI::run() const
             cout << "comanda invalida!\n";
             continue;
         }
-        switch (cmd)
+        try
         {
-        case 1:
-            this->cmd_adauga();
-            break;
-        case 2:
-            this->cmd_show_all();
-            break;
-        case 3:
-            this->cmd_sterge();
-            break;
-        case 4:
-            this->cmd_update();
-            break;
-        case 5:
-            this->cmd_sort();
-            break;
-        case 6:
-            this->cmd_filter();
-            break;
-        case 7:
-            this->cmd_statistica_producatori();
-            break;
-        case 8:
-            this->cmd_undo();
-            break;
-        case 9:
-            this->cmd_load_dummy();
-            break;
-        case 11:
-            this->cmd_cos_add();
-            break;
-        case 12:
-            this->cmd_cos_goleste();
-            break;
-        case 13:
-            this->cmd_cos_show_all();
-            break;
-        case 14:
-            this->cmd_cos_generate();
-            break;
-        case 15:
-            this->cmd_cos_export();
-            break;
-        case 0:
-            cout << "good bye!\n";
-            shouldExit=true;
-            break;
-        default:
-            cout << "comanda invalida!\n";
-            break;
+            switch (cmd)
+            {
+            case 1:
+                this->cmd_adauga();
+                break;
+            case 2:
+                this->cmd_show_all();
+                break;
+            case 3:
+                this->cmd_sterge();
+                break;
+            case 4:
+                this->cmd_update();
+                break;
+            case 5:
+                this->cmd_sort();
+                break;
+            case 6:
+                this->cmd_filter();
+                break;
+            case 7:
+                this->cmd_statistica_producatori();
+                break;
+            case 8:
+                this->cmd_undo();
+                break;
+            case 9:
+                this->cmd_load_dummy();
+                break;
+            case 11:
+                this->cmd_cos_add();
+                break;
+            case 12:
+                this->cmd_cos_goleste();
+                break;
+            case 13:
+                this->cmd_cos_show_all();
+                break;
+            case 14:
+                this->cmd_cos_generate();
+                break;
+            case 15:
+                this->cmd_cos_export();
+                break;
+            case 0:
+                cout << "good bye!\n";
+                shouldExit=true;
+                break;
+            default:
+                cout << "comanda invalida!\n";
+                break;
+            }
+        }
+        catch (const RepositoryException& e)
+        {
+            cout << "Eroare: " << e.what() << "\n";
         }
 
         cin.ignore();

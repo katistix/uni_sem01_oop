@@ -2,7 +2,7 @@
 #define LAB07_UNDO_H
 
 #include "../domain/Produs.h"
-#include "../repo/RepoProduse.h"
+#include "../repo/RepoAbstract.h"
 
 class ActiuneUndo {
 public:
@@ -13,9 +13,9 @@ public:
 class UndoAdauga : public ActiuneUndo {
 private:
     int idProdusAdaugat;
-    RepoProduse& repo;
+    RepoAbstract& repo;
 public:
-    UndoAdauga(int id, RepoProduse& r) : idProdusAdaugat(id), repo(r) {}
+    UndoAdauga(int id, RepoAbstract& r) : idProdusAdaugat(id), repo(r) {}
     void doUndo() override {
         repo.sterge(idProdusAdaugat);
     }
@@ -24,9 +24,9 @@ public:
 class UndoSterge : public ActiuneUndo {
 private:
     Produs produsSters;
-    RepoProduse& repo;
+    RepoAbstract& repo;
 public:
-    UndoSterge(const Produs& p, RepoProduse& r) : produsSters(p), repo(r) {}
+    UndoSterge(const Produs& p, RepoAbstract& r) : produsSters(p), repo(r) {}
     void doUndo() override {
         repo.add(produsSters);
     }
@@ -35,9 +35,9 @@ public:
 class UndoModifica : public ActiuneUndo {
 private:
     Produs produsVechi;
-    RepoProduse& repo;
+    RepoAbstract& repo;
 public:
-    UndoModifica(const Produs& p, RepoProduse& r) : produsVechi(p), repo(r) {}
+    UndoModifica(const Produs& p, RepoAbstract& r) : produsVechi(p), repo(r) {}
     void doUndo() override {
         repo.update(produsVechi);
     }

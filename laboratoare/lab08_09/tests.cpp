@@ -1,4 +1,5 @@
 #include <cassert>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 
@@ -832,5 +833,80 @@ void test_repo_file()
     remove("test_produse.txt");
 }
 
+int main()
+{
+    cout << "running tests...\n";
 
+    test_custom_vector_constructor();
+    test_custom_vector_add();
+    test_custom_vector_resize();
+    test_custom_vector_remove();
 
+    test_produs_constructor();
+    test_produs_default_constructor();
+    test_produs_copy_constructor();
+    test_produs_copy_assignment();
+    test_produs_self_assignment();
+    test_produs_stream_operator();
+
+    test_cmp_by_pret();
+    test_cmp_by_id();
+    test_cmp_by_name();
+
+    test_validation_exception_single_message();
+    test_validation_exception_multiple_messages();
+
+    test_validator_valid();
+    test_validator_invalid_id();
+    test_validator_negative_price();
+    test_validator_empty_name();
+    test_validator_empty_type();
+    test_validator_empty_manufacturer();
+    test_validator_multiple_errors();
+
+    test_repo_add_and_get_all();
+    test_repo_add_duplicate_throws();
+    test_repo_sterge();
+    test_repo_sterge_not_found_throws();
+    test_repo_update();
+    test_repo_update_not_found_throws();
+    test_repo_file();
+
+    test_cos_empty_state();
+    test_cos_adauga_and_get_all();
+    test_cos_pret_total_multiple_products();
+    test_cos_golire();
+
+    test_service_add();
+    test_service_add_invalid_throws();
+    test_service_add_duplicate_throws();
+    test_service_sterge();
+    test_service_sterge_not_found_throws();
+    test_service_update();
+    test_service_update_invalid_throws();
+    test_service_update_not_found_throws();
+    test_service_get_sorted_by_price();
+    test_service_get_sorted_by_id();
+    test_service_get_sorted_by_name();
+    test_service_get_filtered_matches();
+    test_service_get_filtered_empty();
+    test_service_get_numar_produse_per_producator_empty();
+    test_service_get_numar_produse_per_producator_groups_correctly();
+    test_ui_statistica_producatori_empty();
+    test_ui_statistica_producatori_non_empty();
+    test_service_cos_add_by_name();
+    test_service_cos_add_by_name_not_found_throws();
+    test_service_cos_goleste();
+    test_service_cos_total_empty();
+    test_service_cos_get_all_empty();
+    test_service_cos_generate_exact_count_from_repo();
+    test_service_cos_generate_clears_previous_cart();
+    test_service_cos_generate_zero_results_in_empty_cart();
+    test_service_cos_generate_negative_throws();
+    test_service_cos_generate_empty_repo_throws();
+    test_service_cos_export_csv_empty_repo();
+    test_service_cos_export_csv_non_empty_repo();
+
+    cout << "all tests passed!\n";
+    return 0;
+}
