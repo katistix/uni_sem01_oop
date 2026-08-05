@@ -1238,9 +1238,9 @@ CMakeFiles/lab08.dir/lab08_autogen/mocs_compilation.cpp.o: \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qsizepolicy.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qcursor.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qbitmap.h \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QListWidget \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlistwidget.h \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlistview.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QTableWidget \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qtablewidget.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qtableview.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qabstractitemview.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qabstractscrollarea.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qframe.h \

@@ -22,7 +22,7 @@ void ServiceProduse::add(const int id, const char* nume, const char* tip, const 
 void ServiceProduse::sterge(const int id) const
 {
     const auto& all = this->repo.getAll();
-    auto it = std::find_if(all.begin(), all.end(), [id](const Produs& p) {
+    const auto it = std::find_if(all.begin(), all.end(), [id](const Produs& p) {
         return p.getId() == id;
     });
 
@@ -40,7 +40,7 @@ void ServiceProduse::update(const int id, const char* name, const char* tip, con
     ProdusValidator::validate(p);
 
     const auto& all = this->repo.getAll();
-    auto it = std::find_if(all.begin(), all.end(), [id](const Produs& p) {
+    const auto it = std::find_if(all.begin(), all.end(), [id](const Produs& p) {
         return p.getId() == id;
     });
 
@@ -119,6 +119,11 @@ void ServiceProduse::cos_add_by_name(const char* name) const
     this->cos.adauga(*it);
 }
 
+void ServiceProduse::cos_delete_by_name(const char* name) const
+{
+    this->cos.stergeDupaNume(name);
+}
+
 void ServiceProduse::cos_generate(const int n) const
 {
     if (n < 0)
@@ -168,4 +173,14 @@ void ServiceProduse::cos_export_csv(const std::string& filename) const
         out << p.getId() << "," << p.getNume() << "," << p.getTip() << "," << p.getPret() << "," << p.getProducator() << "\n";
     }
     out.close();
+}
+
+void ServiceProduse::cos_add_observer(Observer* obs) const
+{
+    this->cos.addObserver(obs);
+}
+
+void ServiceProduse::cos_remove_observer(Observer* obs) const
+{
+    this->cos.removeObserver(obs);
 }

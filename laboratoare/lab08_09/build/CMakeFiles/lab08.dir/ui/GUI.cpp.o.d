@@ -1237,9 +1237,9 @@ CMakeFiles/lab08.dir/ui/GUI.cpp.o: \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qsizepolicy.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qcursor.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qbitmap.h \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QListWidget \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlistwidget.h \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlistview.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QTableWidget \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qtablewidget.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qtableview.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qabstractitemview.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qabstractscrollarea.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qframe.h \
@@ -1294,4 +1294,5 @@ CMakeFiles/lab08.dir/ui/GUI.cpp.o: \
   /Users/paultal/data/school/uni_sem02_oop/laboratoare/lab08_09/ui/../service/Undo.h \
   /Users/paultal/data/school/uni_sem02_oop/laboratoare/lab08_09/ui/../service/../domain/Produs.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QString \
-  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QStringList
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QHeaderView \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qheaderview.h

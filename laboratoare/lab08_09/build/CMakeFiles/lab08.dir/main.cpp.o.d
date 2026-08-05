@@ -1301,9 +1301,9 @@ CMakeFiles/lab08.dir/main.cpp.o: \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qfontinfo.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qfontvariableaxis.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qsizepolicy.h \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QListWidget \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlistwidget.h \
-  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlistview.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QTableWidget \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qtablewidget.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qtableview.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qabstractitemview.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qabstractscrollarea.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qframe.h \

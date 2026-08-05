@@ -15,7 +15,7 @@
 #include "../repo/RepoAbstract.h"
 #include "../validators/ProdusValidator.h"
 #include "Undo.h"
-
+#include "../utils/Observer.h"
 
 class ServiceProduse
 {
@@ -42,10 +42,13 @@ public:
     // Cos
     void cos_goleste() const;
     void cos_add_by_name(const char *name) const;
+    void cos_delete_by_name(const char *name) const;
     void cos_generate(int n) const;
     double cos_total() const;
     [[nodiscard]] const std::vector<Produs>& cos_get_all() const;
     void cos_export_csv(const std::string& filename) const;
+    void cos_add_observer(Observer* obs) const;
+    void cos_remove_observer(Observer* obs) const;
 
 
 };

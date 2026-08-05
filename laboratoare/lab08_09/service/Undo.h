@@ -15,7 +15,7 @@ private:
     int idProdusAdaugat;
     RepoAbstract& repo;
 public:
-    UndoAdauga(int id, RepoAbstract& r) : idProdusAdaugat(id), repo(r) {}
+    UndoAdauga(const int id, RepoAbstract& r) : idProdusAdaugat(id), repo(r) {}
     void doUndo() override {
         repo.sterge(idProdusAdaugat);
     }

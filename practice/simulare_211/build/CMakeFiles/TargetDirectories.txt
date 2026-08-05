@@ -1,0 +1,8 @@
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/simulare_211.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/tests.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/edit_cache.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/rebuild_cache.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/simulare_211_autogen_timestamp_deps.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/simulare_211_autogen.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/tests_autogen_timestamp_deps.dir
+/Users/paultal/data/school/uni_sem02_oop/practice/simulare_211/build/CMakeFiles/tests_autogen.dir
